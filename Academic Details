@@ -1,0 +1,92 @@
+
+import React from "react";
+
+function AcademicDetails({ formData, handleChange, errors }) {
+  return (
+    <div className="space-y-5">
+      <div>
+        <h2 className="text-xl font-bold text-gray-800">
+          Academic Details
+        </h2>
+        <p className="mt-1 text-sm text-gray-500">
+          Enter your previous education details.
+        </p>
+      </div>
+
+      <div>
+        <label className="mb-2 block text-sm font-semibold text-gray-700">
+          Previous School Name
+        </label>
+
+        <input
+          type="text"
+          name="school"
+          value={formData.school}
+          onChange={handleChange}
+          placeholder="Enter previous school name"
+          className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+        />
+
+        {errors.school && (
+          <p className="mt-1 text-sm text-red-500">
+            {errors.school}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label className="mb-2 block text-sm font-semibold text-gray-700">
+          Previous Class
+        </label>
+
+        <select
+          name="previousClass"
+          value={formData.previousClass}
+          onChange={handleChange}
+          className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+        >
+          <option value="">Select Previous Class</option>
+          <option value="8th">8th</option>
+          <option value="9th">9th</option>
+          <option value="10th">10th</option>
+          <option value="11th">11th</option>
+          <option value="12th">12th</option>
+        </select>
+
+        {errors.previousClass && (
+          <p className="mt-1 text-sm text-red-500">
+            {errors.previousClass}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label className="mb-2 block text-sm font-semibold text-gray-700">
+          Applying For
+        </label>
+
+        <select
+          name="applyingFor"
+          value={formData.applyingFor}
+          onChange={handleChange}
+          className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+        >
+          <option value="">Select Admission Class</option>
+          <option value="9th">9th</option>
+          <option value="10th">10th</option>
+          <option value="11th">11th</option>
+          <option value="12th">12th</option>
+          <option value="First Year">First Year</option>
+        </select>
+
+        {errors.applyingFor && (
+          <p className="mt-1 text-sm text-red-500">
+            {errors.applyingFor}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default AcademicDetails;
